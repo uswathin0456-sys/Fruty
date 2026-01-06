@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Fruty Premium | Pengalaman Belanja Buah Terbaik</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #ff4757;
+            --secondary: #ffa500;
+            --accent: #2ecc71;
+            --dark: #2f3542;
+            --light: #f1f2f6;
+            --glass: rgba(255, 255, 255, 0.8);
+            --gradient: linear-gradient(135deg, #ff4757, #ff6b81, #ffa500);
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fff0f1 0%, #fff8e1 100%);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        /* --- UI Components --- */
+        .glass {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-premium {
+            background: var(--gradient);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.3);
+        }
+
+        .btn-premium:hover {
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 71, 87, 0.4);
+        }
+
+        /* --- Header & Nav --- */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 2000;
+            transition: 0.5s;
+            padding: 20px 0;
+        }
+
+        header.scrolled {
+            background: white;
+            padding: 12px 0;
+            box-shadow: var(--shadow);
+        }
+
+        nav {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cart-trigger {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.3rem;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--primary);
+            color: white;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)),
+                        url('https://images.unsplash.com/photo-1610832958506-aa56368176cf?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .hero-text span {
+            color: var(--primary);
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            max-width: 600px;
+            color: #57606f;
+        }
+
+        /* --- Featured Categories --- */
+        .categories {
+            padding: 100px 10%;
+            background: #fdfdfd;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 { font-size: 2.5rem; margin-bottom: 10px; }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .cat-card {
+            height: 200px;
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: 0.5s;
+        }
+
+        .cat-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .cat-card:hover img { transform: scale(1.1); }
+
+        .cat-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 25px;
+            color: white;
+        }
+
+        /* --- Product Section --- */
+        .products-section { padding: 100px 10%; }
+
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            border-radius: 30px;
+            border: 2px solid #eee;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 30px;
+            padding: 20px;
+            transition: 0.4s;
+            border: 1px solid #f0f0f0;
+            position: relative;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            transform: translateY(-10px);
+        }
+
+        .img-container {
+            width: 100%;
+            height: 220px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-card .tag {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .price { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+
+        .add-cart-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 15px;
+            border: none;
+            background: var(--light);
+            color: var(--dark);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-cart-btn:hover { background: var(--primary); color: white; }
+
+        /* Quantity Controls */
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--light);
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+
+        .qty-btn-mini {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--dark);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .qty-val { font-weight: 700; font-size: 0.9rem; min-width: 20px; text-align: center; }
+
+        /* --- Footer --- */
+        footer {
+            background: #1e2124;
+            color: white;
+            padding: 80px 10% 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo { font-size: 2rem; font-weight: 800; margin-bottom: 20px; display: block; }
+        .footer-links h4 { margin-bottom: 25px; font-size: 1.2rem; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: #a4a4a4; text-decoration: none; transition: 0.3s; }
+        .footer-links a:hover { color: white; padding-left: 5px; }
+
+        /* --- Cart Sidebar --- */
+        .cart-sidebar {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 400px;
+            height: 100%;
+            background: white;
+            z-index: 3000;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            transition: 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.active { right: 0; }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .close-cart { cursor: pointer; font-size: 1.5rem; }
+
+        #cartItems {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .cart-item img { width: 70px; height: 70px; border-radius: 15px; object-fit: cover; }
+
+        .cart-footer {
+            border-top: 1px solid #eee;
+            padding-top: 25px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 768px) {
+            nav { padding: 0 20px; }
+            .nav-links { display: none; }
+            .cart-sidebar { width: 100%; right: -100%; }
+            .hero { text-align: center; justify-content: center; }
+        }
+
+        /* Loading Screen */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: white;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.5s;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--light);
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* --- Checkout Modal --- */
+        .checkout-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 4000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .checkout-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .checkout-content {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 25px;
+            padding: 30px;
+            position: relative;
+            transform: scale(0.8);
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .checkout-modal.active .checkout-content { transform: scale(1); }
+
+        .checkout-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 15px 0 25px;
+        }
+
+        .payment-card {
+            border: 2px solid #f1f2f6;
+            border-radius: 15px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .payment-card:hover { border-color: var(--secondary); background: #fffdf5; }
+        .payment-card.selected { border-color: var(--primary); background: #fff0f1; color: var(--primary); }
+        
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 12px; border: 2px solid #f1f2f6; border-radius: 10px; font-family: inherit; transition: 0.3s;
+        }
+        .form-group input:focus { border-color: var(--primary); outline: none; }
+
+        /* --- Testimonials Styles --- */
+        .testimonials { padding: 100px 10%; background: #fdfdfd; }
+        .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .testimonial-card { background: white; padding: 30px; border-radius: 20px; position: relative; transition: 0.3s; border: 1px solid #eee; box-shadow: 0 5px 15px rgba(0,0,0,0.03); }
+        .testimonial-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: transparent; }
+        .testimonial-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+        .testimonial-img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); }
+        .user-info h5 { font-size: 1.1rem; margin-bottom: 2px; color: var(--dark); }
+        .user-info span { font-size: 0.85rem; color: #888; }
+        .stars { color: #f1c40f; font-size: 0.9rem; margin-bottom: 15px; }
+        .quote-text { color: #555; line-height: 1.6; font-style: italic; font-size: 0.95rem; }
+
+        /* --- Page Sections (SPA Logic) --- */
+        .page-section { display: none; animation: fadeIn 0.6s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        .page-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- About Section Styles --- */
+        .about-container { padding: 120px 10%; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-text h2 { font-size: 2.5rem; margin-bottom: 20px; color: var(--primary); }
+        .about-text p { color: #666; line-height: 1.8; margin-bottom: 30px; }
+        .stats-box { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .stat-card { background: var(--light); padding: 20px; border-radius: 15px; text-align: center; }
+        .stat-card h3 { font-size: 2rem; color: var(--primary); margin-bottom: 5px; }
+        .stat-card p { font-size: 0.9rem; font-weight: 600; }
+        .about-img img { width: 100%; border-radius: 30px; box-shadow: var(--shadow); }
+
+        /* --- Contact Section Styles --- */
+        .contact-container { padding: 120px 10%; }
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1.5fr; gap: 0; background: white; border-radius: 30px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid #eee; }
+        .contact-info { background: var(--gradient); padding: 50px; color: white; display: flex; flex-direction: column; justify-content: center; }
+        .contact-info h2 { font-size: 2rem; margin-bottom: 30px; }
+        .info-item { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
+        .info-item i { font-size: 1.5rem; background: rgba(255,255,255,0.2); width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+        .contact-form { padding: 50px; }
+        
+        @media (max-width: 768px) {
+            .about-container, .contact-wrapper { grid-template-columns: 1fr; }
+            .contact-info { padding: 30px; }
+            .contact-form { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader"><div class="spinner"></div></div>
+
+    <header id="mainHeader">
+        <nav>
+            <a href="#" class="logo">
+                <i class="fas fa-leaf"></i> FreshFruty
+            </a>
+            <ul class="nav-links">
+                <li><a href="#" onclick="switchPage('home-page')">Beranda</a></li>
+                <li><a href="#" onclick="switchPage('shop-page')">Belanja</a></li>
+                <li><a href="#" onclick="switchPage('about-page')">Tentang</a></li>
+                <li><a href="#" onclick="switchPage('contact-page')">Kontak</a></li>
+            </ul>
+            <div class="nav-actions">
+                <div class="cart-trigger" onclick="toggleCart()">
+                    <i class="fas fa-shopping-basket"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HOME PAGE -->
+    <div id="home-page" class="page-section active">
+        <section class="hero">
+            <div class="hero-text" data-aos="fade-right">
+                <span style="font-weight: 800; text-transform: uppercase; letter-spacing: 2px;">Organic & Healthy</span>
+                <h1>Kesegaran Alam <br><span>Langsung ke Rumah.</span></h1>
+                <p>Dapatkan koleksi buah-buahan eksotis dan lokal dengan kualitas premium yang dipetik langsung dari kebun terbaik.</p>
+                <div class="hero-btns">
+                    <a href="#" onclick="switchPage('shop-page')" class="btn-premium" style="margin-right: 15px;">Lihat Produk</a>
+                    <a href="#testimonials" class="btn-premium" style="background: white; color: var(--dark); border: 2px solid #eee;">Testimoni</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Kategori Pilihan</h2>
+                <p>Pilih berdasarkan selera kesegaran Anda</p>
+            </div>
+            <div class="category-grid">
+                <div class="cat-card" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1619546813926-a78fa6372cd2?w=500" alt="Apples">
+                    <div class="cat-overlay"><h3>Buah Manis</h3></div>
+                </div>
+                <div class="cat-card" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1557800636-894a64c1696f?w=500" alt="Citrus">
+                    <div class="cat-overlay"><h3>Segar Sitrus</h3></div>
+                </div>
+                <div class="cat-card" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=500" alt="Berries">
+                    <div class="cat-overlay"><h3>Koleksi Berry</h3></div>
+                </div>
+                <div class="cat-card" data-aos="zoom-in" data-aos-delay="400">
+                    <img src="https://images.unsplash.com/photo-1528825871115-3581a5387919?w=500" alt="Exotic">
+                    <div class="cat-overlay"><h3>Buah Eksotis</h3></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials" id="testimonials">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Apa Kata Mereka?</h2>
+                <p>Cerita kebahagiaan dari pelanggan setia FreshFruty</p>
+                <button class="btn-premium" onclick="openTestimonialModal()" style="margin-top: 20px; font-size: 0.9rem; padding: 10px 25px;">Tulis Testimoni</button>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-quote-right" style="position: absolute; top: 20px; right: 20px; font-size: 2rem; color: #f0f0f0;"></i>
+                    <div class="testimonial-header">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" class="testimonial-img" alt="User">
+                        <div class="user-info">
+                            <h5>Sarah Wijaya</h5>
+                            <span>Ibu Rumah Tangga</span>
+                        </div>
+                    </div>
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="quote-text">"Buahnya beneran seger banget! Pas nyampe masih dingin dan packagingnya aman. Anak-anak suka banget sama apel fujinya."</p>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-quote-right" style="position: absolute; top: 20px; right: 20px; font-size: 2rem; color: #f0f0f0;"></i>
+                    <div class="testimonial-header">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" class="testimonial-img" alt="User">
+                        <div class="user-info">
+                            <h5>Budi Santoso</h5>
+                            <span>Chef Restoran</span>
+                        </div>
+                    </div>
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                    <p class="quote-text">"Sebagai chef, kualitas bahan itu nomor satu. FreshFruty selalu konsisten kirim buah dengan kualitas grade A. Sangat recommended!"</p>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-quote-right" style="position: absolute; top: 20px; right: 20px; font-size: 2rem; color: #f0f0f0;"></i>
+                    <div class="testimonial-header">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100" class="testimonial-img" alt="User">
+                        <div class="user-info">
+                            <h5>Linda Kusuma</h5>
+                            <span>Karyawan Swasta</span>
+                        </div>
+                    </div>
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="quote-text">"Suka banget sama pelayanan pengirimannya yang cepet. Pesen pagi, sore udah sampe. Jeruk sunkist-nya manis-manis!"</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SHOP PAGE -->
+    <div id="shop-page" class="page-section">
+        <section class="products-section">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Produk Unggulan</h2>
+                <p>Hanya kualitas terbaik untuk kesehatan Anda</p>
+            </div>
+
+            <div class="filter-tabs" data-aos="fade-up">
+                <button class="filter-btn active" onclick="filterData('all')">Semua</button>
+                <button class="filter-btn" onclick="filterData('citrus')">Jeruk</button>
+                <button class="filter-btn" onclick="filterData('berry')">Berries</button>
+                <button class="filter-btn" onclick="filterData('tropical')">Tropis</button>
+            </div>
+
+            <div class="product-grid" id="productGrid"></div>
+        </section>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about-page" class="page-section">
+        <section class="about-container">
+            <div class="about-img" data-aos="fade-right">
+                <img src="https://images.unsplash.com/photo-1609780447631-05b93e5a88ea?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Toko Buah">
+            </div>
+            <div class="about-text" data-aos="fade-left">
+                <h2>Tentang FreshFruty</h2>
+                <p>FreshFruty didirikan dengan satu misi sederhana: membawa kesegaran kebun langsung ke meja makan Anda. Kami bekerja sama langsung dengan petani lokal dan importir terpercaya untuk memastikan setiap buah yang kami jual memiliki standar kualitas tertinggi.</p>
+                <p>Kami percaya bahwa hidup sehat dimulai dari apa yang kita konsumsi. Oleh karena itu, kami menjamin semua produk kami 100% segar, bebas bahan pengawet berbahaya, dan diproses dengan higienis.</p>
+                <div class="stats-box">
+                    <div class="stat-card">
+                        <h3>5+</h3>
+                        <p>Tahun Pengalaman</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>10k+</h3>
+                        <p>Pelanggan Puas</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>100%</h3>
+                        <p>Garansi Segar</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact-page" class="page-section">
+        <section class="contact-container">
+            <div class="section-header">
+                <h2>Hubungi Kami</h2>
+                <p>Ada pertanyaan atau butuh bantuan? Tim kami siap membantu Anda.</p>
+            </div>
+            <div class="contact-wrapper" data-aos="fade-up">
+                <div class="contact-info">
+                    <h2>Informasi Kontak</h2>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Alamat</h4>
+                            <p>Jl. Buah Segar No. 88, Jakarta Selatan</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h4>Telepon</h4>
+                            <p>+62 812 3456 7890</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>hello@freshfruty.com</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form onsubmit="event.preventDefault(); alert('Pesan terkirim!');">
+                        <div class="form-group">
+                            <label>Nama Lengkap</label>
+                            <input type="text" placeholder="Nama Anda" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" placeholder="email@contoh.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Pesan</label>
+                            <textarea rows="4" placeholder="Tulis pesan Anda di sini..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-premium" style="width: 100%;">Kirim Pesan</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-links">
+                <a href="#" class="footer-logo">🍎 FreshFruty</a>
+                <p style="color: #a4a4a4; line-height: 1.8;">Toko buah online terpercaya. Kami memastikan setiap buah yang Anda terima adalah kualitas terbaik.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navigasi</h4>
+                <ul>
+                    <li><a href="#" onclick="switchPage('about-page')">Tentang Kami</a></li>
+                    <li><a href="#" onclick="switchPage('shop-page')">Cara Belanja</a></li>
+                    <li><a href="#">Promo</a></li>
+                    <li><a href="#" onclick="switchPage('contact-page')">Karir</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Bantuan</h4>
+                <ul>
+                    <li><a href="#" onclick="switchPage('contact-page')">Kontak</a></li>
+                    <li><a href="#">Kebijakan Privasi</a></li>
+                    <li><a href="#">Syarat & Ketentuan</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Newsletter</h4>
+                <p style="color: #a4a4a4; font-size: 0.9rem; margin-bottom: 15px;">Dapatkan info promo setiap minggu.</p>
+                <div style="display: flex; gap: 10px;">
+                    <input type="email" placeholder="Email Anda" style="padding: 10px; border-radius: 10px; border: none; width: 100%;">
+                    <button class="btn-premium" style="padding: 10px 20px;"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div style="border-top: 1px solid #333; padding-top: 30px; text-align: center; color: #a4a4a4; font-size: 0.9rem;">
+            &copy; 2024 Fresh Fruty Premium. Built for Health.
+        </div>
+    </footer>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Keranjang Anda</h3>
+            <div class="close-cart" onclick="toggleCart()"><i class="fas fa-times"></i></div>
+        </div>
+        <div id="cartItems">
+            </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Total</span>
+                <span id="cartTotal">Rp 0</span>
+            </div>
+            <button class="btn-premium" style="width: 100%;" onclick="checkout()">Checkout Sekarang</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="checkout-content">
+            <div class="checkout-header">
+                <h3>Checkout & Pembayaran</h3>
+                <div class="close-cart" onclick="closeCheckout()"><i class="fas fa-times"></i></div>
+            </div>
+            
+            <div id="checkoutOrderSummary" style="background: #f8f9fa; padding: 15px; border-radius: 15px; margin-bottom: 20px; max-height: 200px; overflow-y: auto; border: 1px solid #eee;"></div>
+            
+            <div class="form-group">
+                <label>Nama Penerima</label>
+                <input type="text" id="custName" placeholder="Nama Lengkap Anda">
+            </div>
+            <div class="form-group">
+                <label>Alamat Pengiriman</label>
+                <textarea id="custAddress" rows="2" placeholder="Alamat Lengkap..." style="width: 100%; padding: 12px; border: 2px solid #f1f2f6; border-radius: 10px;"></textarea>
+            </div>
+
+            <h4 style="margin-top: 20px;">Metode Pembayaran</h4>
+            <div class="payment-grid">
+                <div class="payment-card" onclick="selectPayment('transfer', this)">
+                    <i class="fas fa-university" style="font-size: 1.5rem; margin-bottom: 5px;"></i>
+                    <div style="font-size: 0.8rem; font-weight: 700;">Transfer</div>
+                </div>
+                <div class="payment-card" onclick="selectPayment('ewallet', this)">
+                    <i class="fas fa-wallet" style="font-size: 1.5rem; margin-bottom: 5px;"></i>
+                    <div style="font-size: 0.8rem; font-weight: 700;">E-Wallet</div>
+                </div>
+                <div class="payment-card" onclick="selectPayment('cod', this)">
+                    <i class="fas fa-hand-holding-usd" style="font-size: 1.5rem; margin-bottom: 5px;"></i>
+                    <div style="font-size: 0.8rem; font-weight: 700;">COD</div>
+                </div>
+            </div>
+            <input type="hidden" id="selectedPaymentMethod">
+            <div id="paymentDetails" style="margin-bottom: 20px; animation: fadeIn 0.5s;"></div>
+
+            <div class="total-row" style="font-size: 1.2rem; margin-bottom: 15px;">
+                <span>Total Bayar:</span>
+                <span id="checkoutTotalDisplay" style="color: var(--primary);">Rp 0</span>
+            </div>
+            <button class="btn-premium" style="width: 100%;" onclick="processPayment()">Bayar Sekarang</button>
+        </div>
+    </div>
+
+    <!-- Testimonial Modal -->
+    <div class="checkout-modal" id="testimonialModal">
+        <div class="checkout-content">
+            <div class="checkout-header">
+                <h3>Bagikan Pengalaman Anda</h3>
+                <div class="close-cart" onclick="closeTestimonialModal()"><i class="fas fa-times"></i></div>
+            </div>
+            <form onsubmit="submitTestimonial(event)">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="testiName" required placeholder="Nama Anda">
+                </div>
+                <div class="form-group">
+                    <label>Profesi</label>
+                    <input type="text" id="testiRole" required placeholder="Contoh: Ibu Rumah Tangga">
+                </div>
+                <div class="form-group">
+                    <label>Rating Kepuasan</label>
+                    <select id="testiRating" style="width: 100%; padding: 12px; border: 2px solid #f1f2f6; border-radius: 10px; font-family: inherit;">
+                        <option value="5">⭐⭐⭐⭐⭐ Sangat Puas</option>
+                        <option value="4">⭐⭐⭐⭐ Puas</option>
+                        <option value="3">⭐⭐⭐ Cukup</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Ulasan Anda</label>
+                    <textarea id="testiMessage" rows="4" required placeholder="Ceritakan pengalaman belanja Anda..."></textarea>
+                </div>
+                <button type="submit" class="btn-premium" style="width: 100%;">Kirim Ulasan</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Data Produk
+        const products = [
+            { id: 1, name: 'Apel Fuji Premium', price: 65000, cat: 'tropical', img: 'https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?w=500', tag: 'Best Seller' },
+            { id: 2, name: 'Jeruk Sunkist USA', price: 62000, cat: 'citrus', img: 'https://images.unsplash.com/photo-1557800636-894a64c1696f?w=500', tag: 'Fresh' },
+            { id: 3, name: 'Strawberry Korea', price: 85000, cat: 'berry', img: 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=500', tag: 'Premium' },
+            { id: 4, name: 'Anggur Autumn Royal', price: 120000, cat: 'berry', img: 'https://images.unsplash.com/photo-1515778767554-42d4b373f2b3?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=500', tag: 'Import' },
+            { id: 5, name: 'Mangga Arumanis', price: 35000, cat: 'tropical', img: 'https://images.unsplash.com/photo-1553279768-865429fa0078?w=500', tag: 'Lokal' },
+            { id: 6, name: 'Blueberry Fresh', price: 55000, cat: 'berry', img: 'https://images.unsplash.com/photo-1629707619150-47f9556a5581?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=500', tag: 'Organic' }
+        ];
+
+        let cart = [];
+
+        // Initialize
+        window.onload = () => {
+            AOS.init({ duration: 1000, once: true });
+            renderProducts(products);
+            document.getElementById('loader').style.opacity = '0';
+            setTimeout(() => document.getElementById('loader').style.display = 'none', 500);
+        };
+
+        // Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('mainHeader');
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        // Render Products
+        function renderProducts(data) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = data.map(p => `
+                <div class="product-card" data-aos="fade-up">
+                    <span class="tag">${p.tag}</span>
+                    <div class="img-container">
+                        <img src="${p.img}" alt="${p.name}">
+                    </div>
+                    <h4>${p.name}</h4>
+                    <div class="price-row">
+                        <span class="price">Rp ${p.price.toLocaleString()}</span>
+                    </div>
+                    <div class="product-actions">
+                        <div class="qty-control">
+                            <button class="qty-btn-mini" onclick="updateCardQty(${p.id}, -1)">-</button>
+                            <span class="qty-val" id="qty-${p.id}">1</span>
+                            <button class="qty-btn-mini" onclick="updateCardQty(${p.id}, 1)">+</button>
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="add-cart-btn" onclick="addToCart(${p.id})" title="Tambah ke Keranjang">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                            <button class="add-cart-btn" style="background: var(--accent); color: white;" onclick="buyNow(${p.id})" title="Checkout Langsung">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter Logic
+        function filterData(cat) {
+            const filtered = cat === 'all' ? products : products.filter(p => p.cat === cat);
+            renderProducts(filtered);
+            
+            // Update active btn
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.innerText.toLowerCase().includes(cat) || (cat==='all' && btn.innerText==='Semua')) btn.classList.add('active');
+            });
+        }
+
+        // Page Switcher Logic
+        function switchPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(el => {
+                el.style.display = 'none';
+                el.classList.remove('active');
+            });
+            const target = document.getElementById(pageId);
+            if(target) {
+                target.style.display = 'block';
+                target.classList.add('active');
+            }
+            window.scrollTo(0,0);
+            setTimeout(() => AOS.refresh(), 200);
+        }
+
+        // Cart Logic
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('active');
+        }
+
+        function updateCardQty(id, change) {
+            const el = document.getElementById(`qty-${id}`);
+            let val = parseInt(el.innerText);
+            val += change;
+            if(val < 1) val = 1;
+            el.innerText = val;
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const inCart = cart.find(item => item.id === id);
+            const qtyEl = document.getElementById(`qty-${id}`);
+            const qty = parseInt(qtyEl.innerText);
+
+            if(inCart) inCart.qty += qty;
+            else cart.push({...product, qty: qty});
+
+            updateUI();
+            
+            // Notification Simple
+            const btn = event.currentTarget;
+            btn.innerHTML = '<i class="fas fa-check"></i>';
+            btn.style.background = 'var(--accent)';
+            btn.style.color = 'white';
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-shopping-cart"></i>';
+                btn.style.background = 'var(--light)';
+                btn.style.color = '';
+                qtyEl.innerText = '1';
+            }, 1000);
+        }
+
+        function buyNow(id) {
+            const product = products.find(p => p.id === id);
+            const inCart = cart.find(item => item.id === id);
+            const qtyEl = document.getElementById(`qty-${id}`);
+            const qty = parseInt(qtyEl.innerText);
+
+            if(inCart) inCart.qty += qty;
+            else cart.push({...product, qty: qty});
+
+            updateUI();
+            qtyEl.innerText = '1';
+            checkout();
+        }
+
+        function updateUI() {
+            const cartItems = document.getElementById('cartItems');
+            const badge = document.getElementById('cartBadge');
+            const totalDisplay = document.getElementById('cartTotal');
+
+            badge.innerText = cart.reduce((acc, curr) => acc + curr.qty, 0);
+            
+            let total = 0;
+            cartItems.innerHTML = cart.map((item, index) => {
+                total += item.price * item.qty;
+                return `
+                    <div class="cart-item">
+                        <img src="${item.img}">
+                        <div style="flex:1">
+                            <h5 style="margin-bottom:5px">${item.name}</h5>
+                            <span style="font-size:0.85rem; color:var(--primary); font-weight:700">
+                                ${item.qty} x Rp ${item.price.toLocaleString()}
+                            </span>
+                        </div>
+                        <i class="fas fa-trash-alt" style="cursor:pointer; color:#ccc" onclick="removeItem(${index})"></i>
+                    </div>
+                `;
+            }).join('');
+
+            totalDisplay.innerText = `Rp ${total.toLocaleString()}`;
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateUI();
+        }
+
+        // Checkout Logic
+        function checkout() {
+            if(cart.length === 0) return alert('Keranjang kosong!');
+            
+            // Close cart sidebar
+            document.getElementById('cartSidebar').classList.remove('active');
+            
+            // Render Order Summary
+            const summaryDiv = document.getElementById('checkoutOrderSummary');
+            summaryDiv.innerHTML = '<h5 style="margin-bottom:15px; color:var(--dark);">Ringkasan Pesanan</h5>' + 
+                cart.map(item => `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed #eee;">
+                    <div style="display:flex; gap:10px; align-items:center;">
+                        <img src="${item.img}" style="width:50px; height:50px; border-radius:10px; object-fit:cover;">
+                        <div>
+                            <div style="font-weight:700; font-size:0.9rem;">${item.name}</div>
+                            <div style="font-size:0.8rem; color:#888;">${item.qty} x Rp ${item.price.toLocaleString()}</div>
+                        </div>
+                    </div>
+                    <div style="font-weight:700; color:var(--primary);">Rp ${(item.price * item.qty).toLocaleString()}</div>
+                </div>
+            `).join('');
+
+            // Calculate total
+            const total = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+            document.getElementById('checkoutTotalDisplay').innerText = `Rp ${total.toLocaleString()}`;
+            
+            // Open modal
+            document.getElementById('checkoutModal').classList.add('active');
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkoutModal').classList.remove('active');
+        }
+
+        function selectPayment(method, element) {
+            document.getElementById('selectedPaymentMethod').value = method;
+            document.querySelectorAll('.payment-card').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+
+            const details = document.getElementById('paymentDetails');
+            details.innerHTML = ''; // Reset content
+
+            if (method === 'ewallet') {
+                details.innerHTML = `
+                    <div style="text-align: center; background: #f8f9fa; padding: 20px; border-radius: 15px; border: 1px dashed #ccc;">
+                        <p style="margin-bottom: 15px; font-weight: 700; color: var(--dark);">Scan QRIS untuk Bayar</p>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg" alt="QRIS Code" style="width: 180px; height: 180px; margin-bottom: 10px; mix-blend-mode: multiply;">
+                        <div style="display: flex; justify-content: center; gap: 10px; margin-top: 10px;">
+                            <span style="background: white; padding: 5px 10px; border-radius: 5px; font-size: 0.8rem; font-weight: bold; color: #008CFF;">DANA</span>
+                            <span style="background: white; padding: 5px 10px; border-radius: 5px; font-size: 0.8rem; font-weight: bold; color: #00a535;">GoPay</span>
+                            <span style="background: white; padding: 5px 10px; border-radius: 5px; font-size: 0.8rem; font-weight: bold; color: #4e2a84;">OVO</span>
+                        </div>
+                        <p style="font-size: 0.8rem; color: #666; margin-top: 15px;">Total yang harus dibayar: <strong style="color: var(--primary);">${document.getElementById('checkoutTotalDisplay').innerText}</strong></p>
+                    </div>
+                `;
+            } else if (method === 'transfer') {
+                details.innerHTML = `
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 15px;">
+                        <h5 style="margin-bottom: 15px;">Transfer Bank Manual</h5>
+                        <div style="background: white; padding: 15px; border-radius: 10px; margin-bottom: 10px; border: 1px solid #eee;">
+                            <div style="font-size: 0.8rem; color: #666;">Bank BCA</div>
+                            <div style="font-weight: 800; font-size: 1.2rem; color: var(--primary); letter-spacing: 1px;">8830-1234-5678</div>
+                            <div style="font-size: 0.9rem;">a.n Fresh Fruty Official</div>
+                        </div>
+                        <div style="background: white; padding: 15px; border-radius: 10px; border: 1px solid #eee;">
+                            <div style="font-size: 0.8rem; color: #666;">Bank Mandiri</div>
+                            <div style="font-weight: 800; font-size: 1.2rem; color: var(--primary); letter-spacing: 1px;">123-00-9876543-2</div>
+                            <div style="font-size: 0.9rem;">a.n Fresh Fruty Official</div>
+                        </div>
+                        <p style="font-size: 0.8rem; color: #888; margin-top: 15px;">*Pesanan akan diproses setelah konfirmasi pembayaran.</p>
+                    </div>
+                `;
+            } else if (method === 'cod') {
+                details.innerHTML = `
+                    <div style="background: #fff0f1; padding: 20px; border-radius: 15px; text-align: center;">
+                        <i class="fas fa-hand-holding-usd" style="font-size: 3rem; color: var(--primary); margin-bottom: 15px;"></i>
+                        <h5 style="color: var(--primary); margin-bottom: 5px;">Bayar di Tempat (COD)</h5>
+                        <p style="font-size: 0.9rem; color: #666;">Silakan siapkan uang tunai sebesar <strong>${document.getElementById('checkoutTotalDisplay').innerText}</strong> saat kurir kami tiba di lokasi Anda.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function processPayment() {
+            const name = document.getElementById('custName').value;
+            const address = document.getElementById('custAddress').value;
+            const payment = document.getElementById('selectedPaymentMethod').value;
+            const btn = document.querySelector('.checkout-content .btn-premium');
+
+            if(!name || !address || !payment) return alert('Mohon lengkapi data pengiriman dan pilih metode pembayaran!');
+
+            // Format Pesan WhatsApp
+            let message = `Halo Admin FreshFruty, saya ingin konfirmasi pesanan:%0A%0A`;
+            message += `*Nama:* ${name}%0A`;
+            message += `*Alamat:* ${address}%0A`;
+            message += `*Metode Pembayaran:* ${payment.toUpperCase()}%0A%0A`;
+            message += `*Detail Pesanan:*%0A`;
+            
+            cart.forEach(item => {
+                message += `- ${item.name} (${item.qty}x) - Rp ${(item.price * item.qty).toLocaleString()}%0A`;
+            });
+
+            const total = document.getElementById('checkoutTotalDisplay').innerText;
+            message += `%0A*Total Bayar:* ${total}%0A%0A`;
+            message += `Mohon segera diproses. Terima kasih!`;
+
+            const waNumber = '6288991085500';
+            const waURL = `https://wa.me/${waNumber}?text=${message}`;
+
+            window.open(waURL, '_blank');
+            
+            cart = [];
+            updateUI();
+            closeCheckout();
+        }
+
+        // Testimonial Logic
+        function openTestimonialModal() {
+            document.getElementById('testimonialModal').classList.add('active');
+        }
+
+        function closeTestimonialModal() {
+            document.getElementById('testimonialModal').classList.remove('active');
+        }
+
+        function submitTestimonial(e) {
+            e.preventDefault();
+            const name = document.getElementById('testiName').value;
+            const role = document.getElementById('testiRole').value;
+            const rating = parseInt(document.getElementById('testiRating').value);
+            const message = document.getElementById('testiMessage').value;
+
+            let starsHtml = '';
+            for(let i=0; i<rating; i++) starsHtml += '<i class="fas fa-star"></i>';
+
+            const newCard = `
+                <div class="testimonial-card" data-aos="fade-up">
+                    <i class="fas fa-quote-right" style="position: absolute; top: 20px; right: 20px; font-size: 2rem; color: #f0f0f0;"></i>
+                    <div class="testimonial-header">
+                        <img src="https://ui-avatars.com/api/?name=${name}&background=random" class="testimonial-img" alt="User">
+                        <div class="user-info">
+                            <h5>${name}</h5>
+                            <span>${role}</span>
+                        </div>
+                    </div>
+                    <div class="stars">${starsHtml}</div>
+                    <p class="quote-text">"${message}"</p>
+                </div>
+            `;
+
+            document.querySelector('.testimonial-grid').insertAdjacentHTML('afterbegin', newCard);
+            alert('Terima kasih! Ulasan Anda telah ditambahkan.');
+            closeTestimonialModal();
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
